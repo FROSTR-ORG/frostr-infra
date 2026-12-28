@@ -31,8 +31,9 @@ on:
       - "repos/igloo-shell"
 
 jobs:
+  # Playwright 1.60 lacks Chromium dependencies for Ubuntu 26.04.
   pwa:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
 
@@ -81,7 +82,7 @@ jobs:
           npm --prefix test run test:e2e:igloo-pwa:smoke
 
   chrome:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
 
