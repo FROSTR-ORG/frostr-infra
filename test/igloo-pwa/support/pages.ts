@@ -105,8 +105,11 @@ export class CreateFlowPage extends BasePage {
   async rotateSubmit(): Promise<void> {
     await this.tid(TID.rotateSubmit).click();
   }
+  get groupNameInput(): Locator {
+    return this.page.getByLabel('Group Name');
+  }
   async fillGenerate(opts: { groupName?: string; privateKey?: string }): Promise<void> {
-    if (opts.groupName != null) await this.page.getByLabel('Group Name').fill(opts.groupName);
+    if (opts.groupName != null) await this.groupNameInput.fill(opts.groupName);
     if (opts.privateKey != null) {
       await this.page.getByLabel('Existing Private Key (optional)').fill(opts.privateKey);
     }

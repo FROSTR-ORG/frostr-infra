@@ -77,7 +77,7 @@ test.describe('igloo-pwa welcome routing @fast', () => {
 
     await expect(page.getByRole('heading', { name: 'Create Keyset' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Collect Shares' })).toBeHidden();
-    await expect(page.getByLabel('Group Name')).toBeVisible();
+    await expect(p.create.groupNameInput).toBeVisible();
   });
 
   test('keeps the explicit returning-profile Rotate action on the collect-shares route', async ({ page }) => {
